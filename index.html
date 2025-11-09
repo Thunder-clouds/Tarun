@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project: Sun-Seeker</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font (Inter for body, Fira Code for mono-style headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the fonts */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- Scroll-Interaction Classes --- */
+        
+        /* Base state for all animated elements */
+        .animate-base {
+            opacity: 0;
+            transition-property: opacity, transform;
+            transition-duration: 0.8s;
+            transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275); /* A nice 'overshoot' effect */
+        }
+
+        /* Specific animation starting points */
+        .animate-fade-up {
+            transform: translateY(30px);
+        }
+        /* ADDED THIS NEW CLASS */
+        .animate-fade-down {
+            transform: translateY(-30px);
+        }
+        .animate-fade-left {
+            transform: translateX(-30px);
+        }
+        .animate-fade-right {
+            transform: translateX(30px);
+        }
+        .animate-scale-in {
+            transform: scale(0.95);
+        }
+        
+        /* Visible state (the trigger) */
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0) translateX(0) scale(1); /* Resets all transforms to 0 or 1 */
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-200 antialiased">
+
+    <!-- 
+      This invisible div is a trick for mobile browsers 
+      to ensure smooth scrolling on the full page. 
+    -->
+    <div class="h-1 w-full"></div>
+
+    <!-- Main Content Container -->
+    <main class="w-full">
+
+        <!-- ===== SECTION 1: HERO ===== -->
+        <!-- This section fills the first screen -->
+        <section class="h-screen min-h-[600px] w-full flex flex-col justify-center items-center p-6 text-center overflow-hidden">
+            <div class="max-w-md">
+                <!-- This now fades DOWN from the top -->
+                <h2 class="font-mono text-lg text-cyan-400 animate-base animate-fade-down" style="transition-delay: 300ms;">
+                    Project: Sun-Seeker
+                </h2>
+                <!-- This now SCALES in as the "sun" -->
+                <h1 class="text-4xl sm:text-5xl font-bold text-white mt-4 animate-base animate-scale-in" style="transition-delay: 100ms;">
+                    Automatic Solar Tracker
+                </h1>
+                <!-- This still fades UP, "radiating" from the center -->
+                <p class="text-lg text-gray-400 mt-6 animate-base animate-fade-up" style="transition-delay: 300ms;">
+                    A project by Tharun Raajan & Aruleash
+                    <br>
+                    VII-F, Aditya Vidyashram Residential School
+                </p>
+                
+                <!-- Scroll Down Indicator -->
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                    <svg class="w-6 h-6 text-cyan-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          The following sections are "scroll-interactive".
+          They will fade into view as you scroll down.
+        -->
+
+        <!-- ===== SECTION 2: THE MISSION ===== -->
+        <section class="min-h-screen w-full flex flex-col justify-center items-center p-8 overflow-hidden">
+            <div class="max-w-md w-full">
+                <h2 class="font-mono text-2xl text-cyan-400 mb-4 animate-base animate-fade-left">The Mission</h2>
+                <p class="text-xl text-gray-300 leading-relaxed animate-base animate-fade-right" style="transition-delay: 200ms;">
+                    Most solar panels are stationary, missing valuable sunlight as the sun moves.
+                </p>
+                <p class="text-xl text-white font-medium mt-6 leading-relaxed animate-base animate-fade-up" style="transition-delay: 400ms;">
+                    Our goal was to build a smart, low-cost tracker that follows the sun, just like a sunflower.
+                </p>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 3: THE HARDWARE (Stacked) ===== -->
+        <!-- This section feels like 3 stacked mini-sections -->
+        <section class="min-h-screen w-full flex flex-col justify-center items-center p-8 space-y-24 overflow-hidden">
+
+            <!-- Component 1: The Eyes -->
+            <div class="max-w-md w-full">
+                <h3 class="font-mono text-3xl text-white mb-4 animate-base animate-fade-right">The "Eyes"</h3>
+                <img src="ldr.png" 
+                     alt="LDR Sensors" 
+                     class="w-full h-auto rounded-lg shadow-lg mb-6 border-2 border-gray-800 animate-base animate-fade-left">
+                <p class="text-lg text-gray-300 animate-base animate-fade-up" style="transition-delay: 200ms;">
+                    Two <span class="text-cyan-400 font-medium">LDR (Light Dependent Resistors)</span> act as eyes. By comparing the light hitting each one, the system knows exactly where the sun is.
+                </p>
+            </div>
+            
+            <!-- Component 2: The Brain -->
+            <div class="max-w-md w-full">
+                <h3 class="font-mono text-3xl text-white mb-4 animate-base animate-fade-left">The "Brain"</h3>
+                <img src="Nano.png" 
+                     alt="Arduino Nano" 
+                     class="w-full h-auto rounded-lg shadow-lg mb-6 border-2 border-gray-800 animate-base animate-fade-right">
+                <p class="text-lg text-gray-300 animate-base animate-fade-up" style="transition-delay: 200ms;">
+                    An <span class="text-cyan-400 font-medium">Arduino Nano</span> is the brain. It takes the readings from the "eyes" and decides which way to turn.
+                </p>
+            </div>
+
+            <!-- Component 3: The Muscle -->
+            <div class="max-w-md w-full">
+                <h3 class="font-mono text-3xl text-white mb-4 animate-base animate-fade-right">The "Muscle"</h3>
+                <img src="servo.png" 
+                     alt="Servo Motor" 
+                     class="w-full h-auto rounded-lg shadow-lg mb-6 border-2 border-gray-800 animate-base animate-fade-left">
+                <p class="text-lg text-gray-300 animate-base animate-fade-up" style="transition-delay: 200ms;">
+                    A <span class="text-cyan-400 font-medium">Servo Motor</span> provides the muscle, rotating the solar panel to the perfect angle commanded by the brain.
+                </p>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 4: THE LOGIC ===== -->
+        <section class="min-h-screen w-full flex flex-col justify-center items-center p-8 overflow-hidden">
+            <div class="max-w-md w-full">
+                <h2 class="font-mono text-3xl text-cyan-400 mb-6 text-center animate-base animate-fade-up">Simple & Smart</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-gray-900 p-5 rounded-lg border border-gray-700 animate-base animate-scale-in" style="transition-delay: 100ms;">
+                        <p class="font-mono text-lg text-white">> 1. Read light from Left Eye (LDR1)</p>
+                    </div>
+                    <div class="bg-gray-900 p-5 rounded-lg border border-gray-700 animate-base animate-scale-in" style="transition-delay: 200ms;">
+                        <p class="font-mono text-lg text-white">> 2. Read light from Right Eye (LDR2)</p>
+                    </div>
+                    <div class="bg-gray-900 p-5 rounded-lg border border-gray-700 animate-base animate-scale-in" style="transition-delay: 300ms;">
+                        <p class="font-mono text-lg text-white">> 3. <span class="text-yellow-400">IF</span> Left > Right:</p>
+                        <p class="font-mono text-lg text-white ml-4">   Turn motor left</p>
+                    </div>
+                    <div class="bg-gray-900 p-5 rounded-lg border border-gray-700 animate-base animate-scale-in" style="transition-delay: 400ms;">
+                        <p class="font-mono text-lg text-white">> 4. <span class="text-yellow-400">IF</span> Right > Left:</p>
+                        <p class="font-mono text-lg text-white ml-4">   Turn motor right</p>
+                    </div>
+                    <div class="bg-gray-900 p-5 rounded-lg border border-gray-700 animate-base animate-scale-in" style="transition-delay: 500ms;">
+                        <p class="font-mono text-lg text-white">> 5. <span class="text-yellow-400">ELSE</span>:</p>
+                        <p class="font-mono text-lg text-white ml-4">   Stop. (We are facing the sun)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 5: DEMO & POWER ===== -->
+        <section class="min-h-screen w-full flex flex-col justify-center items-center p-8 overflow-hidden">
+            <div class="max-w-md w-full text-center">
+                <h2 class="font-mono text-3xl text-white mb-6 animate-base animate-fade-up">See It In Action</h2>
+                
+                <!-- Placeholder for a demo video or GIF -->
+                <div class="w-full aspect-video bg-gray-800 rounded-lg shadow-xl mb-8 border-2 border-gray-700 flex items-center justify-center animate-base animate-scale-in" style="transition-delay: 200ms;">
+                    <!-- This could be replaced with an actual video embed or animated GIF -->
+                    <video controls class="w-full h-full object-cover">
+                        <source src="vid.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <h3 class="font-mono text-2xl text-cyan-400 mb-4 animate-base animate-fade-left" style="transition-delay: 400ms;">Ultra-Low Power</h3>
+                <p class="text-lg text-gray-300 animate-base animate-fade-right" style="transition-delay: 400ms;">
+                    The entire system is so efficient it runs off a standard
+                    <span class="text-white font-medium">5V mobile USB port</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== SECTION 6: THE TEAM (FOOTER) ===== -->
+        <section class="min-h-[50vh] w-full flex flex-col justify-center items-center p-8 overflow-hidden">
+            <div class="max-w-md w-full text-center">
+                <h2 class="font-mono text-2xl text-white animate-base animate-fade-up">Project By</h2>
+                
+                <div class="mt-8 space-y-4">
+                    <div class="animate-base animate-fade-left" style="transition-delay: 200ms;">
+                        <p class="text-3xl font-bold text-white">Tharun Raajan</p>
+                        <p class="text-lg text-cyan-400">Class VII-F</p>
+                    </div>
+                    <p class="text-2xl text-gray-500 animate-base animate-scale-in" style="transition-delay: 400ms;">&</p>
+                    <div class="animate-base animate-fade-right" style="transition-delay: 200ms;">
+                        <p class="text-3xl font-bold text-white">Aruleash</p>
+                        <p class="text-lg text-cyan-400">Class VII-F</p>
+                    </div>
+                </div>
+
+                <p class="text-base text-gray-500 mt-16 animate-base animate-fade-up" style="transition-delay: 600ms;">
+                    Aditya Vidyashram Residential School
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- JavaScript for Scroll-Interaction ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Select all elements we want to animate
+            const animatedElements = document.querySelectorAll('.animate-base');
+            
+            // 2. Set up the Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // 3. Check if the element is on screen or not
+                    if (entry.isIntersecting) {
+                        // 4a. Add the 'animate-in' class to trigger the animation
+                        entry.target.classList.add('animate-in');
+                    } else {
+                        // 4b. Remove the class to reset the animation for next time
+                        entry.target.classList.remove('animate-in');
+                    }
+                });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the element is visible
+            });
+            
+            // 5. Tell the observer to watch each of our elements
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
